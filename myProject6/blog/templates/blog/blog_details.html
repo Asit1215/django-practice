@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#2 Template Basic</title>
+</head>
+<body>
+    <h1>This is my second templates</h1>
+    {% comment %} Text Filter {% endcomment %}
+    <p><b>Title :</b> {{post.title}} </p>
+    <p><b>UpperCase :</b> {{post.title|upper}} </p>
+    <p><b>LowerCase :</b> {{post.title|lower}} </p>
+    <p><b>Capital :</b> {{post.title|capfirst}} </p>
+    <p><b>Title Case :</b> {{post.title|title}} </p>
+    <p><b>TrancateChar :</b> {{post.title|truncatechars:20}} </p>
+    <p><b>TrancateWord :</b> {{post.title|truncatewords:2}} </p>
+    <p><b>linebreaks :</b> {{post.title|linebreaks}} </p>
+
+    {% comment %} Add {% endcomment %}
+    <p><b>Original Price :</b> {{post.price}} </p>
+    <p><b>Original Price(+10):</b> {{post.price|add:10}} </p>
+
+    {% comment %} Division {% endcomment %}
+    {% if post.number|divisibleby:2%}
+    <p> {{post.number}} is Even</p>
+    {% else %}
+    <p> {{post.number}} is Odd</p>
+    {% endif %}
+    
+    {% comment %} List Filter {% endcomment %}
+    <p><b>Tag :</b> {{post.tag}} </p>
+    <p><b>Fist Tag :</b> {{post.tag|first}} </p>
+    <p><b>Total Tag :</b> {{post.tag|length}} </p>
+    <p><b>Slice :</b> {{post.tag|slice:"2"}} </p>
+    <p><b>Join Tag :</b> {{post.tag|join:", "}} </p>
+
+
+</body>
+</html>
